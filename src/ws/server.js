@@ -15,7 +15,7 @@ function broadcast(wss, payload) {
 }
 
 export function attachWebSocketServer(server) {
-    const wss = WebSocketServer({
+    const wss = new WebSocketServer({
         server,
         path: '/ws',
         maxPayload: 1024 * 1024,

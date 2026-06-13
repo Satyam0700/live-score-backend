@@ -22,6 +22,8 @@ matchRouter.get('/', async (req, res) => {
         const data = await db.select().from(matches).orderBy((desc(matches.createdAt))).limit(limit);
 
         res.json({ data });
+
+
     } catch (error) {
         res.status(500).json({ error: 'Failed to fetch matches', details: JSON.stringify(error) });
     }
@@ -43,6 +45,10 @@ matchRouter.post('/', async (req, res) => {
             awayScore: awayScore ?? 0,
             status: getMatchStatus(new Date(startTime), new Date(endTime)),
         }).returning();
+
+        if(res.app.locals.broadcastMatchCreated) {
+            res.app.locals.broadcastMatchCreated(event);
+        }
 
         res.status(201).json({ data: event });
     } catch (error) {

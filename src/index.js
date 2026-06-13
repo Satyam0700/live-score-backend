@@ -20,8 +20,8 @@ app.get('/', (req, res) => {
 const { broadcastMatchCreated } = attachWebSocketServer(server);
 app.locals.broadcastMatchCreated = broadcastMatchCreated
 
-self.listen(PORT, HOST, () => {
-	const baseURL = HOST === '0.0.0.0' ? `http://localhost:${PORT}/` : `http://${HOST}:${HOST}`
+server.listen(PORT, HOST, () => {
+	const baseURL = HOST === '0.0.0.0' ? `http://localhost:${PORT}/` : `http://${HOST}:${PORT}`;
 	console.log(`Server is running on ${baseURL}/`);
 	console.log(`WebSocket Server is running on ${baseURL.replace('http', 'ws')}/ws`)
 });
